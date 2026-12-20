@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --brand-amber: #f7b00d;
+  --brand-amber-hover: #ffbe26;
+  --brand-amber-deep: #dfa006;
+  --brand-lime: #a7dc4a;
+  --brand-lime-hover: #b4e65c;
+  --brand-lime-deep: #8fc432;
+  --ink-dark: #111114;
+  --ink-muted: #4b4b55;
+  --enquiry-bg: #000000;
+  --enquiry-surface: #101012;
+  --enquiry-input: #09090b;
+  --enquiry-border: #29292d;
+  --enquiry-text: #ffffff;
+  --enquiry-muted: #a7a7ae;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #fafafa;
+    color: var(--ink-dark);
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* Landing page studio backdrop matching the crisp white Canva board */
+.landing-backdrop {
+  background-color: #f6f6f4;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(247, 176, 13, 0.14), transparent 72%),
+    radial-gradient(ellipse 56% 42% at 50% 100%, rgba(167, 220, 74, 0.12), transparent 74%),
+    linear-gradient(180deg, #f8f8f6 0%, #f1f1ed 100%);
+}
+
+/* Enquiry page near-black backdrop */
+.enquiry-backdrop {
+  background-color: var(--enquiry-bg);
+  background-image:
+    radial-gradient(ellipse 62% 36% at 50% -6%, rgba(247, 176, 13, 0.08), transparent 70%);
+}
+
+/* Subtle brand animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mascotFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-enter-delay-2 {
+  animation-delay: 150ms;
+}
+
+.animate-enter-delay-3 {
+  animation-delay: 220ms;
+}
+
+.animate-enter-delay-4 {
+  animation-delay: 290ms;
+}
+
+.animate-enter-delay-5 {
+  animation-delay: 360ms;
+}
+
+.animate-mascot-float {
+  animation: mascotFloat 4.2s ease-in-out infinite;
+}
+
+/* Dark form input consistency (16px on mobile prevents iOS Safari auto-zoom) */
+.enquiry-input {
+  width: 100%;
+  background-color: var(--enquiry-input);
+  border: 1px solid var(--enquiry-border);
+  border-radius: 10px;
+  color: var(--enquiry-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 0.78rem 0.9rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+@media (min-width: 640px) {
+  .enquiry-input {
+    font-size: 0.9375rem;
+    padding: 0.78rem 0.95rem;
+  }
+}
+
+.enquiry-input::placeholder {
+  color: #6b6b74;
+}
+
+.enquiry-input:hover {
+  border-color: #3d3d44;
+}
+
+.enquiry-input:focus {
+  outline: none;
+  border-color: var(--brand-amber);
+  box-shadow: 0 0 0 3px rgba(247, 176, 13, 0.16);
+  background-color: #0c0c0f;
+}
+
+.enquiry-input[aria-invalid='true'] {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.14);
+}
+
+.enquiry-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* Custom dark scrollbar for select/textarea */
+.enquiry-input::-webkit-scrollbar {
+  width: 8px;
+}
+
+.enquiry-input::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+.enquiry-input::-webkit-scrollbar-thumb {
+  background: #2f2f35;
+  border-radius: 999px;
+}
+
+/* Slim dark scrollbar matching the country selector reference */
+.country-dropdown-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.country-dropdown-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.country-dropdown-scroll::-webkit-scrollbar-thumb {
+  background: #3a3a42;
+  border-radius: 999px;
+}
+
+.country-dropdown-scroll::-webkit-scrollbar-thumb:hover {
+  background: #52525c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-enter,
+  .animate-mascot-float {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
